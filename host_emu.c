@@ -323,6 +323,20 @@ int main() {
                 ip = pop16();
                 printf("RET\n");
                 break;
+            case 0xCC: // INT 3
+                int_num = 3;
+                has_interrupt = 1;
+                printf("INT 3\n");
+                ip++;
+                break;
+            case 0xCD: // INT imm8
+            {
+                int_num = mem[PHY_IP + 1];
+                has_interrupt = 1;
+                printf("INT 0x%02X\n", int_num);
+                ip += 2;
+                break;
+            }
             case 0xCF: // IRET
                 ip = pop16();
                 cs = pop16();
